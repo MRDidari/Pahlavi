@@ -1,3 +1,4 @@
+
 name: Build APK
 on: [push, workflow_dispatch]
 permissions:
@@ -13,6 +14,6 @@ jobs:
         with: { gradle-version: '8.7' }
       - run: unzip -o "$(ls Pahlavi-v*.zip | sort -V | tail -1)"
       - run: gradle assembleDebug --no-daemon
-      - run: gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --title "Pahlavi Keyboard" --notes "APK"
+      - run: gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --title "Dabireh Keyboard" --notes "APK"
         env:
           GH_TOKEN: ${{ github.token }}
