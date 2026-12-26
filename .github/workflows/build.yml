@@ -11,7 +11,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: unzip -o "PahlaviKeyboard (1).zip"
+      - run: unzip -o "$(ls Pahlavi-v*.zip | sort -V | tail -1)"
       - run: gradle assembleDebug --no-daemon
       - run: gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --title "Pahlavi Keyboard" --notes "APK"
         env:
